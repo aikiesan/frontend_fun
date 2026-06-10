@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Custom utility for styling smooth scroll and global fonts */
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+  background-color: #f8fafc; /* bg-slate-50 */
+}
