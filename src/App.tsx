@@ -4,13 +4,19 @@ import { HierarchyMatrix } from './components/HierarchyMatrix';
 import { StatesShowcase } from './components/StatesShowcase';
 import { TactileCards } from './components/TactileCards';
 import { FittsGame } from './components/FittsGame';
+import { GestaltVisualizer } from './components/GestaltVisualizer';
+import { FormUXShowcase } from './components/FormUXShowcase';
+import { ModalShowcase } from './components/ModalShowcase';
 import { CodeViewer } from './components/CodeViewer';
 import {
   GraduationCap,
   Sparkles,
   HelpCircle,
-  Sliders
+  Sliders,
+  BookOpen
 } from 'lucide-react';
+
+type TabId = 'fundamentos' | 'dinamicas' | 'leis' | 'avancado';
 
 function App() {
   // Button customizer state
@@ -18,10 +24,10 @@ function App() {
   const [btnSize, setBtnSize] = useState<'sm' | 'md' | 'lg'>('md');
   const [btnIsLoading, setBtnIsLoading] = useState<boolean>(false);
   const [btnIsDisabled, setBtnIsDisabled] = useState<boolean>(false);
-  const [btnText, setBtnText] = useState<string>('Execute Scan');
+  const [btnText, setBtnText] = useState<string>('Executar Varredura');
 
-  // Active section tracking for visual navigation highlight
-  const [activeAnchor, setActiveAnchor] = useState<string>('hierarchy');
+  // Subpage Navigation State
+  const [activeTab, setActiveTab] = useState<TabId>('fundamentos');
 
   // Generate the current TSX code for the customized button
   const getButtonCodeSnippet = () => {
@@ -36,13 +42,12 @@ function App() {
 />`;
   };
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setActiveAnchor(id);
-    }
-  };
+  const tabs = [
+    { id: 'fundamentos', label: '1. Fundamentos', desc: 'Espaçamento, Ritmo Visual e Rigidez Tipográfica' },
+    { id: 'dinamicas', label: '2. Dinâmicas', desc: 'Os 5 Estados da UI e Física de Animações' },
+    { id: 'leis', label: '3. Leis de UX', desc: 'Fitts\'s Law e Princípios de Gestalt' },
+    { id: 'avancado', label: '4. Avançado', desc: 'Acessibilidade de Modais e Validações de Forms' }
+  ] as const;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans flex flex-col antialiased selection:bg-emerald-100 selection:text-emerald-900">
@@ -54,45 +59,26 @@ function App() {
               <GraduationCap className="h-5 w-5" />
             </div>
             <div>
-              <span className="font-extrabold text-slate-900 text-lg tracking-tight">UI/UX Showroom & Lab</span>
-              <span className="text-[10px] text-slate-400 font-mono block -mt-1">Designed for Lucas Silva</span>
+              <span className="font-extrabold text-slate-900 text-lg tracking-tight">Showroom & Lab de UI/UX</span>
+              <span className="text-[10px] text-slate-400 font-mono block -mt-1">Desenvolvido para Lucas Boaro</span>
             </div>
           </div>
 
-          {/* Quick Anchor Navigation */}
-          <nav className="hidden xl:flex items-center gap-6">
-            <button
-              onClick={() => scrollToSection('hierarchy')}
-              className={`text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                activeAnchor === 'hierarchy' ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Hierarchy Rhythm
-            </button>
-            <button
-              onClick={() => scrollToSection('states')}
-              className={`text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                activeAnchor === 'states' ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              5 UI States
-            </button>
-            <button
-              onClick={() => scrollToSection('tactile')}
-              className={`text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                activeAnchor === 'tactile' ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Tactile Feel
-            </button>
-            <button
-              onClick={() => scrollToSection('fitts')}
-              className={`text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                activeAnchor === 'fitts' ? 'text-emerald-600' : 'text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              Fitts's Law
-            </button>
+          {/* Quick Subpage Navigation Tabs (Header layout) */}
+          <nav className="hidden xl:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-white text-emerald-650 shadow-sm border border-slate-200'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </nav>
 
           <div className="flex items-center gap-3">
@@ -105,7 +91,7 @@ function App() {
               <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
               </svg>
-              <span>GitHub Repository</span>
+              <span>Repositório GitHub</span>
             </a>
           </div>
         </div>
@@ -121,25 +107,25 @@ function App() {
           <div className="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-lg">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-emerald-400" />
-              Educational Syllabus
+              Syllabus do Laboratório
             </h2>
             <p className="text-xs text-slate-350 leading-relaxed mt-2.5">
-              Welcome to the Interactive Showroom, Lucas! This workspace translates abstract UI/UX theories directly into React and TypeScript variables. Observe how state management, styling rhythm, and physics rules dictate user comfort.
+              Olá, Lucas Boaro! Este ambiente traduz teorias abstratas de UI/UX em código vivo de React e TypeScript. Navegue pelas abas no cabeçalho ou nas seções para estudar contrastes, estados, física mecânica de interações e cognição humana.
             </p>
             <div className="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-              <span>Standard: Strict TS + Tailwind</span>
-              <span className="text-emerald-400">Online & Ready</span>
+              <span>Diretrizes: Strict TS + Tailwind</span>
+              <span className="text-emerald-400">Pronto para Testes</span>
             </div>
           </div>
 
           {/* Strict Type Button Customizer Sandbox */}
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5 font-sans">
                 <Sliders className="h-4 w-4 text-emerald-600" />
-                Button Type-Safety Sandbox
+                Painel Sandbox do Botão
               </span>
-              <span title="TypeScript enforces valid prop values. Invalid properties generate compiler errors.">
+              <span title="O TypeScript impede o uso de propriedades inválidas (como 'PRIME'), garantindo consistência visual.">
                 <HelpCircle className="h-4 w-4 text-slate-400 cursor-help" />
               </span>
             </div>
@@ -152,14 +138,14 @@ function App() {
                 size={btnSize}
                 isLoading={btnIsLoading}
                 disabled={btnIsDisabled}
-                onClick={() => alert(`Active action triggered for: ${btnText}`)}
+                onClick={() => alert(`Ação disparada para: ${btnText}`)}
               />
             </div>
 
             {/* Customization Inputs */}
             <div className="space-y-3.5 text-xs text-slate-700">
               <div>
-                <label className="block font-semibold mb-1">Button Label text</label>
+                <label className="block font-semibold mb-1">Texto do Botão (label)</label>
                 <input 
                   type="text" 
                   value={btnText}
@@ -169,26 +155,26 @@ function App() {
               </div>
 
               <div>
-                <span className="block font-semibold mb-1">Variant (<code className="text-indigo-650 font-bold">variant</code> prop)</span>
+                <span className="block font-semibold mb-1">Variante (propriedade <code className="text-indigo-650 font-bold">variant</code>)</span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(['primary', 'secondary', 'danger', 'ghost'] as const).map((v) => (
                     <button
                       key={v}
                       onClick={() => setBtnVariant(v)}
-                      className={`py-1.5 px-2 rounded-md text-[11px] font-bold border transition-all cursor-pointer ${
+                      className={`py-1.5 px-2 rounded-md text-[11px] font-bold border transition-all cursor-pointer capitalize ${
                         btnVariant === v
                           ? 'bg-emerald-50 border-emerald-500 text-emerald-700 font-semibold'
                           : 'bg-white border-slate-200 hover:bg-slate-50'
                       }`}
                     >
-                      {v}
+                      {v === 'primary' ? 'Primário' : v === 'secondary' ? 'Secundário' : v === 'danger' ? 'Perigo' : 'Ghost'}
                     </button>
                   ))}
                 </div>
               </div>
 
               <div>
-                <span className="block font-semibold mb-1">Size (<code className="text-indigo-650 font-bold">size</code> prop)</span>
+                <span className="block font-semibold mb-1">Tamanho (propriedade <code className="text-indigo-650 font-bold">size</code>)</span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(['sm', 'md', 'lg'] as const).map((s) => (
                     <button
@@ -215,7 +201,7 @@ function App() {
                     onChange={(e) => setBtnIsLoading(e.target.checked)}
                     className="rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
                   />
-                  <span>Loading</span>
+                  <span>Loading (Carregando)</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer font-semibold select-none">
                   <input
@@ -224,7 +210,7 @@ function App() {
                     onChange={(e) => setBtnIsDisabled(e.target.checked)}
                     className="rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
                   />
-                  <span>Disabled</span>
+                  <span>Desabilitado</span>
                 </label>
               </div>
             </div>
@@ -232,34 +218,57 @@ function App() {
             {/* Code Generator Inspector */}
             <div className="space-y-2">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wide block">
-                Code Inspector
+                Inspetor de Instanciação TSX
               </span>
               <CodeViewer 
                 code={getButtonCodeSnippet()} 
                 language="tsx"
-                explanation="TypeScript ensures that spelling mistakes in variants (e.g. 'PRIME') fail compiling. Sizing and loading states are handled cleanly by the component layout class lookups."
+                explanation="O TypeScript valida os argumentos no momento da digitação. Erros de digitação geram falhas automáticas de build, mantendo a consistência do design system."
               />
             </div>
           </div>
         </section>
 
-        {/* RIGHT PANEL: Interactive Modules (8 of 12 columns) */}
-        <section className="xl:col-span-8 space-y-8 pb-16">
-          <div id="hierarchy" className="scroll-mt-24">
-            <HierarchyMatrix />
+        {/* RIGHT PANEL: Interactive Subpage Modules (8 of 12 columns) */}
+        <section className="xl:col-span-8 space-y-6 pb-16">
+          {/* Header Info relative to active subpage/tab */}
+          <div className="bg-slate-900 text-slate-100 p-6 rounded-2xl border border-slate-800 shadow-md space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+              <BookOpen className="h-4 w-4" />
+              <span>Sessão de Aprendizado Selecionada</span>
+            </div>
+            <h2 className="text-xl font-bold font-sans">
+              {tabs.find(t => t.id === activeTab)?.label} — {tabs.find(t => t.id === activeTab)?.desc}
+            </h2>
           </div>
 
-          <div id="states" className="scroll-mt-24">
-            <StatesShowcase />
-          </div>
+          {/* Render active subpage components */}
+          {activeTab === 'fundamentos' && (
+            <div className="space-y-6 animate-scale-in">
+              <HierarchyMatrix />
+            </div>
+          )}
 
-          <div id="tactile" className="scroll-mt-24">
-            <TactileCards />
-          </div>
+          {activeTab === 'dinamicas' && (
+            <div className="space-y-6 animate-scale-in">
+              <StatesShowcase />
+              <TactileCards />
+            </div>
+          )}
 
-          <div id="fitts" className="scroll-mt-24">
-            <FittsGame />
-          </div>
+          {activeTab === 'leis' && (
+            <div className="space-y-6 animate-scale-in">
+              <FittsGame />
+              <GestaltVisualizer />
+            </div>
+          )}
+
+          {activeTab === 'avancado' && (
+            <div className="space-y-6 animate-scale-in">
+              <FormUXShowcase />
+              <ModalShowcase />
+            </div>
+          )}
         </section>
       </main>
 
@@ -268,13 +277,13 @@ function App() {
         <div className="max-w-[1440px] mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-4 w-4 text-emerald-500" />
-            <span>Interactive Frontend Design Showroom</span>
+            <span>Laboratório de UI/UX — Material Didático para Lucas Boaro</span>
           </div>
           <div>
-            <span>Target: Desktop Viewports (Width &ge; 1280px)</span>
+            <span>Desktop Viewports (Largura &ge; 1280px)</span>
           </div>
           <div>
-            <span>Version 1.0.0</span>
+            <span>Versão 2.0.0</span>
           </div>
         </div>
       </footer>

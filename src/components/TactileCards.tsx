@@ -29,10 +29,9 @@ export const TactileCards: React.FC = () => {
   const getCurveClass = () => {
     if (customCurve === 'linear') return 'transition-all ease-linear';
     if (customCurve === 'ease') return 'transition-all ease-in-out';
-    return 'transition-all cubic-bezier-spring'; // Custom CSS spring added below or handled inline
+    return 'transition-all cubic-bezier-spring';
   };
 
-  // Inline style helper for spring and custom timings
   const getPlaygroundStyle = () => {
     const timing = customCurve === 'spring' ? 'cubic-bezier(0.175, 0.885, 0.32, 1.275)' : undefined;
     return {
@@ -45,7 +44,6 @@ export const TactileCards: React.FC = () => {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm flex flex-col gap-8">
-      {/* Custom Styles for Spring Timing Curve */}
       <style dangerouslySetInnerHTML={{__html: `
         .cubic-bezier-spring {
           transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -53,9 +51,9 @@ export const TactileCards: React.FC = () => {
       `}} />
 
       <div>
-        <h3 className="text-xl font-bold text-slate-900">Module 3: Micro-Interactions & Feel</h3>
+        <h3 className="text-xl font-bold text-slate-900">Módulo 3: Micro-Interações & Sensibilidade Tátil</h3>
         <p className="text-sm text-slate-500 mt-1">
-          Explore physical feedback. Smooth animations and click scales satisfy the user's tactile expectation, making products feel organic and responsive.
+          Explore o feedback físico. Transições suaves e respostas elásticas satisfazem a expectativa motora do usuário, tornando a interface orgânica.
         </p>
       </div>
 
@@ -64,17 +62,17 @@ export const TactileCards: React.FC = () => {
         
         {/* CARD A: STATIC */}
         <div 
-          onClick={() => logClick('Card A (Static)', 'Clicked (Raw Transition)')}
-          className="border border-slate-250 bg-slate-50/50 p-6 rounded-xl hover:bg-slate-100 hover:border-slate-450 cursor-pointer"
+          onClick={() => logClick('Card A (Estático)', 'Clique registrado (Transição Rígida)')}
+          className="border border-slate-250 bg-slate-550/5 p-6 rounded-xl hover:bg-slate-100 hover:border-slate-400 cursor-pointer"
         >
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold">
-              Card A: Static
+              Card A: Estático
             </span>
           </div>
-          <h4 className="text-base font-bold text-slate-800 mt-4">No Transition</h4>
+          <h4 className="text-base font-bold text-slate-800 mt-4">Sem Transição</h4>
           <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-            Changes state instantly when hovered. Feels rigid, jarring, and cheap. There is no biological motion matching eye travel.
+            Muda de estado instantaneamente quando o mouse entra. Parece rígido, abrupto e sem refinamento visual. Não acompanha o movimento ocular.
           </p>
           <div className="mt-4 pt-3 border-t border-slate-200 text-[10px] font-mono text-slate-400">
             CSS: no-transition
@@ -83,17 +81,17 @@ export const TactileCards: React.FC = () => {
 
         {/* CARD B: HOVER ELEVATION */}
         <div 
-          onClick={() => logClick('Card B (Elevation)', 'Clicked (Elevated Transition)')}
+          onClick={() => logClick('Card B (Elevação)', 'Clique registrado (Transição Suave)')}
           className="border border-slate-200 bg-white p-6 rounded-xl shadow-sm hover:shadow-lg hover:border-emerald-500 transition-all duration-300 ease-in-out cursor-pointer"
         >
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-mono bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded border border-emerald-150 font-bold">
-              Card B: Smooth
+              Card B: Suave
             </span>
           </div>
-          <h4 className="text-base font-bold text-slate-800 mt-4">Elevation & Border</h4>
+          <h4 className="text-base font-bold text-slate-800 mt-4">Elevação & Sombra</h4>
           <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-            Interpolates between shadow-sm and shadow-lg, and border colors over 300ms. Eases the eyes into state transitions.
+            Interpola suavemente a sombra e a cor da borda ao longo de 300ms. Evita mudanças bruscas de contraste e relaxa a percepção visual do usuário.
           </p>
           <div className="mt-4 pt-3 border-t border-slate-100 text-[10px] font-mono text-slate-400">
             CSS: transition-all duration-300
@@ -102,17 +100,17 @@ export const TactileCards: React.FC = () => {
 
         {/* CARD C: CLICK PRESSURE / SPRING SCALE */}
         <div 
-          onClick={() => logClick('Card C (Bouncy Scale)', 'Clicked (Scale Pressure)')}
+          onClick={() => logClick('Card C (Elástico)', 'Clique registrado (Efeito Mola)')}
           className="border border-slate-200 bg-white p-6 rounded-xl shadow-sm hover:border-indigo-500 hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-transform duration-150 cursor-pointer"
         >
           <div className="flex justify-between items-start">
             <span className="text-[10px] font-mono bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded border border-indigo-150 font-bold">
-              Card C: Elastic
+              Card C: Elástico
             </span>
           </div>
-          <h4 className="text-base font-bold text-slate-800 mt-4">Click Pressure Scale</h4>
+          <h4 className="text-base font-bold text-slate-800 mt-4">Pressão Física de Clique</h4>
           <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-            Scales up on hover and squeezes down on click. Replicates physical resistance, providing instant tactile validation.
+            Expande levemente no hover e se contrai no clique. Simula a resistência física de botões reais, oferecendo validação tátil imediata.
           </p>
           <div className="mt-4 pt-3 border-t border-slate-100 text-[10px] font-mono text-slate-400">
             CSS: hover:scale-[1.02] active:scale-[0.98]
@@ -127,19 +125,19 @@ export const TactileCards: React.FC = () => {
         {/* Controller Panel (Left 7 Cols) */}
         <div className="lg:col-span-7 space-y-5 bg-slate-50 p-6 rounded-xl border border-slate-200">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+            <span className="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5 font-sans">
               <Activity className="h-4 w-4 text-indigo-600" />
-              Physics Sandbox Controller
+              Controlador de Física Tátil
             </span>
-            <div className="text-[10px] text-slate-400 font-mono">Customize interpolation curve</div>
+            <div className="text-[10px] text-slate-400 font-mono">Configure as curvas de transição</div>
           </div>
 
           <div className="space-y-4">
             {/* Timing Slider */}
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                <span>Transition Duration: <strong className="text-indigo-600">{customDuration}ms</strong></span>
-                <span>(Visual response lag)</span>
+                <span>Duração da Animação: <strong className="text-indigo-600">{customDuration}ms</strong></span>
+                <span>(Tempo de resposta visual)</span>
               </div>
               <input 
                 type="range" 
@@ -154,7 +152,7 @@ export const TactileCards: React.FC = () => {
 
             {/* Curve Select */}
             <div>
-              <span className="text-xs font-semibold text-slate-700 block mb-1.5">Timing Easing Function</span>
+              <span className="text-xs font-semibold text-slate-700 block mb-1.5">Função de Easing (Aceleração)</span>
               <div className="grid grid-cols-3 gap-2">
                 {(['linear', 'ease', 'spring'] as const).map((curve) => (
                   <button
@@ -162,11 +160,11 @@ export const TactileCards: React.FC = () => {
                     onClick={() => setCustomCurve(curve)}
                     className={`py-2 px-3 rounded-lg text-xs font-bold border transition-all cursor-pointer capitalize ${
                       customCurve === curve
-                        ? 'bg-indigo-650 border-indigo-650 text-white shadow-md'
+                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
                         : 'bg-white border-slate-250 text-slate-700 hover:bg-slate-50 shadow-sm'
                     }`}
                   >
-                    {curve === 'spring' ? 'Spring (Bezier)' : curve}
+                    {curve === 'spring' ? 'Mola (Spring)' : curve === 'ease' ? 'Suave (Ease)' : 'Linear'}
                   </button>
                 ))}
               </div>
@@ -180,7 +178,7 @@ export const TactileCards: React.FC = () => {
               onMouseDown={() => setActivePlaygroundIndex(1)}
               onMouseUp={() => {
                 setActivePlaygroundIndex(null);
-                logClick('Custom Sandbox Pad', `Clicked (Ease: ${customCurve}, Dur: ${customDuration}ms)`);
+                logClick('Painel Sandbox Personalizado', `Clique (Curva: ${customCurve === 'spring' ? 'Mola' : customCurve === 'ease' ? 'Suave' : 'Linear'}, Dur: ${customDuration}ms)`);
               }}
               className={`p-6 rounded-xl border-2 text-center select-none cursor-pointer bg-white ${getCurveClass()} ${
                 activePlaygroundIndex === 1
@@ -189,43 +187,43 @@ export const TactileCards: React.FC = () => {
               }`}
             >
               <Sparkles className="h-6 w-6 text-indigo-500 mx-auto animate-pulse" />
-              <h4 className="text-sm font-bold text-slate-800 mt-2">Elastic Custom Playground Target</h4>
-              <p className="text-xs text-slate-500 mt-1">Hover and click to feel your customized spring configurations</p>
+              <h4 className="text-sm font-bold text-slate-800 mt-2">Alvo de Testes Personalizável</h4>
+              <p className="text-xs text-slate-500 mt-1">Passe o mouse e clique para sentir a configuração de física atual</p>
             </div>
           </div>
         </div>
 
         {/* Real-time Click Event Console Logger (Right 5 Cols) */}
-        <div className="lg:col-span-5 flex flex-col justify-between border border-slate-200 rounded-xl overflow-hidden bg-slate-950 text-slate-300 font-mono text-xs shadow-inner">
+        <div className="lg:col-span-5 flex flex-col justify-between border border-slate-200 rounded-xl overflow-hidden bg-slate-950 text-slate-300 font-mono text-xs shadow-inner animate-scale-in">
           <div className="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-[10px] text-slate-400">
             <span className="flex items-center gap-1.5 font-bold uppercase tracking-wide">
               <Terminal className="h-3.5 w-3.5 text-indigo-400" />
-              Tactile Logger Output
+              Console de Logs Táteis
             </span>
             {logs.length > 0 && (
               <button
                 onClick={clearLogs}
-                className="hover:text-rose-400 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
+                className="hover:text-rose-450 active:scale-95 transition-all flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="h-2.5 w-2.5" />
-                Clear
+                Limpar
               </button>
             )}
           </div>
 
           <div className="p-4 flex-1 space-y-2.5 overflow-y-auto max-h-[220px]">
             {logs.length === 0 ? (
-              <div className="text-slate-550 italic text-[11px] h-full flex items-center justify-center text-center">
-                System idle...
+              <div className="text-slate-500 italic text-[11px] h-full flex items-center justify-center text-center leading-relaxed">
+                Sistema ocioso...
                 <br />
-                Interact with the cards above to log events
+                Interaja com os painéis acima para gerar eventos
               </div>
             ) : (
               logs.map((log) => (
                 <div key={log.id} className="flex flex-col gap-0.5 border-b border-slate-900 pb-2">
-                  <div className="flex justify-between text-[10px] text-slate-500">
+                  <div className="flex justify-between text-[10px] text-slate-550">
                     <span>{log.time}</span>
-                    <span className="text-indigo-400">{log.card}</span>
+                    <span className="text-indigo-450 font-semibold">{log.card}</span>
                   </div>
                   <div className="text-emerald-400 text-[11px]">{log.event}</div>
                 </div>
@@ -233,11 +231,11 @@ export const TactileCards: React.FC = () => {
             )}
           </div>
 
-          <div className="p-3 bg-slate-900/40 text-[10px] text-slate-400 leading-relaxed border-t border-slate-900">
+          <div className="p-3 bg-slate-900/40 text-[10px] text-slate-400 leading-relaxed border-t border-slate-900 font-mono">
             {customCurve === 'spring' ? (
-              <span>Physics: Spring utilizes a custom cubic-bezier (0.175, 0.885, 0.32, 1.275) showing a slight elastic overshoot.</span>
+              <span>Física: O efeito mola utiliza a curva cubic-bezier (0.175, 0.885, 0.32, 1.275), gerando um leve efeito de rebote elástico.</span>
             ) : (
-              <span>Physics: Easing uses linear or standard ease-in-out calculations with flat curves.</span>
+              <span>Física: O cálculo de aceleração utiliza modelos matemáticos planos e lineares sem efeito elástico.</span>
             )}
           </div>
         </div>

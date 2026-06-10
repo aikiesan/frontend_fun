@@ -8,10 +8,9 @@ interface Target {
   size: number;
 }
 
-type GameMode = 'violated' | 'respected';
 
 export const FittsGame: React.FC = () => {
-  const [gameMode, setGameMode] = useState<GameMode>('respected');
+  const [gameMode, setGameMode] = useState<'violated' | 'respected'>('respected');
   const [gameState, setGameState] = useState<'idle' | 'playing' | 'completed'>('idle');
   const [currentTargetIndex, setCurrentTargetIndex] = useState<number>(0);
   const [misses, setMisses] = useState<number>(0);
@@ -37,15 +36,13 @@ export const FittsGame: React.FC = () => {
     if (gameMode === 'violated') {
       // Violated mode: Tiny targets (8px) scattered randomly far apart
       const sizes = [6, 8, 6, 8, 6];
-      // Random coordinates ensuring they are spread out
       for (let i = 0; i < 5; i++) {
-        // Set positions with safe padding inside container
         const x = 30 + Math.random() * (width - 60);
         const y = 30 + Math.random() * (height - 60);
         newTargets.push({ id: i + 1, x, y, size: sizes[i] });
       }
     } else {
-      // Respected mode: Comfortable buttons (44px) placed in a neat grouped row
+      // Respected mode: Comfortable buttons (46px) placed in a neat grouped row
       const buttonSize = 46;
       const spacing = 64;
       const startX = (width - (5 * buttonSize + 4 * spacing)) / 2;
@@ -71,7 +68,6 @@ export const FittsGame: React.FC = () => {
   const handleContainerClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (gameState !== 'playing') return;
 
-    // Check if click was on target
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
 
@@ -81,17 +77,13 @@ export const FittsGame: React.FC = () => {
     const target = targets[currentTargetIndex];
     if (!target) return;
 
-    // Calculate distance to target center
     let isHit = false;
     if (gameMode === 'violated') {
-      // Tiny dot centering calculations
       const dist = Math.sqrt(
         Math.pow(clickX - target.x, 2) + Math.pow(clickY - target.y, 2)
       );
-      // Fitts law violated has very small click bounds
       isHit = dist <= target.size / 2 + 2; // slight tolerance
     } else {
-      // Rich button hit test
       isHit = 
         clickX >= target.x && 
         clickX <= target.x + target.size &&
@@ -101,7 +93,6 @@ export const FittsGame: React.FC = () => {
 
     if (isHit) {
       if (currentTargetIndex === targets.length - 1) {
-        // Game complete
         const finalTime = (Date.now() - startTime) / 1000;
         setEndTime(Date.now());
         setGameState('completed');
@@ -131,9 +122,9 @@ export const FittsGame: React.FC = () => {
     <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm flex flex-col gap-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between border-b border-slate-100 pb-4 gap-4">
         <div>
-          <h3 className="text-xl font-bold text-slate-900">Module 4: UX Laws in Code — Fitts's Law</h3>
+          <h3 className="text-xl font-bold text-slate-900">Módulo 4: Leis de UX no Código — Lei de Fitts</h3>
           <p className="text-sm text-slate-500 mt-1">
-            <strong>Fitts's Law:</strong> The time to acquire a target is a function of the distance to and size of the target.
+            <strong>Lei de Fitts:</strong> O tempo necessário para atingir um alvo é proporcional à distância e inversamente proporcional ao tamanho do alvo.
           </p>
         </div>
 
@@ -150,7 +141,7 @@ export const FittsGame: React.FC = () => {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            Respected Mode
+            Modo Respeitado
           </button>
           <button
             onClick={() => {
@@ -163,7 +154,7 @@ export const FittsGame: React.FC = () => {
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
-            Violated Mode
+            Modo Violado
           </button>
         </div>
       </div>
@@ -171,12 +162,12 @@ export const FittsGame: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* GAME ARENA (Left 7 Cols) */}
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 px-1">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-655 px-1 font-sans">
             <span className="flex items-center gap-1.5">
               <Crosshair className="h-4 w-4 text-indigo-650" />
-              Target Tracker: <strong className="text-slate-900">{gameState === 'playing' ? `${currentTargetIndex + 1} / 5` : 'Idle'}</strong>
+              Alvo Atual: <strong className="text-slate-900">{gameState === 'playing' ? `${currentTargetIndex + 1} / 5` : 'Aguardando'}</strong>
             </span>
-            <span>Misses / Misclicks: <strong className="text-rose-600">{misses}</strong></span>
+            <span>Cliques Errados: <strong className="text-rose-600">{misses}</strong></span>
           </div>
 
           <div
@@ -195,21 +186,21 @@ export const FittsGame: React.FC = () => {
                   {gameMode === 'respected' ? <CheckCircle className="h-8 w-8" /> : <AlertTriangle className="h-8 w-8" />}
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-slate-850">
-                    {gameMode === 'respected' ? 'Fitts\'s Law Respected Target Test' : 'Fitts\'s Law Violated Target Test'}
+                  <h4 className="text-sm font-bold text-slate-800">
+                    {gameMode === 'respected' ? 'Teste Prático: Lei Respeitada' : 'Teste Prático: Lei Violada'}
                   </h4>
-                  <p className="text-xs text-slate-500 max-w-sm">
+                  <p className="text-xs text-slate-500 max-w-sm font-sans">
                     {gameMode === 'respected'
-                      ? 'Targets are grouped horizontal blocks (46px size) with focus rings, hover sizes, and tight spacing. Quick and comfortable to click.'
-                      : 'Targets are microscopic (6-8px dots) randomly placed at extreme distances. Highly frustrating, slow, and prone to error.'}
+                      ? 'Os alvos são botões visíveis (46px) agrupados de forma ordenada em barra de tarefas. Cliques rápidos, precisos e sem esforço.'
+                      : 'Os alvos são pontos microscópicos (6-8px) espalhados aleatoriamente com grandes distâncias. Alto nível de erro e frustração.'}
                   </p>
                 </div>
                 <button
                   onClick={initGame}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-slate-905 text-white hover:bg-slate-805 text-xs font-bold rounded-lg transition-transform active:scale-95 shadow-md cursor-pointer"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold rounded-lg transition-transform active:scale-95 shadow-md cursor-pointer"
                 >
                   <Play className="h-3.5 w-3.5 fill-white" />
-                  <span>Start Click Test</span>
+                  <span>Iniciar Teste</span>
                 </button>
               </div>
             )}
@@ -233,7 +224,7 @@ export const FittsGame: React.FC = () => {
                           className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border pointer-events-none transition-all ${
                             isActive
                               ? 'bg-rose-500 border-rose-600 ring-4 ring-rose-200/50'
-                              : 'bg-slate-400 border-slate-500 opacity-60'
+                              : 'bg-slate-400 border-slate-505 opacity-60'
                           }`}
                         />
                       );
@@ -254,7 +245,7 @@ export const FittsGame: React.FC = () => {
                             isActive
                               ? 'bg-indigo-600 border-indigo-700 text-white shadow-md ring-4 ring-indigo-200'
                               : idx < currentTargetIndex
-                              ? 'bg-slate-100 border-slate-200 text-slate-400'
+                              ? 'bg-slate-105 border-slate-200 text-slate-400'
                               : 'bg-white border-slate-250 text-slate-700 opacity-70'
                           }`}
                         >
@@ -269,17 +260,17 @@ export const FittsGame: React.FC = () => {
             {gameState === 'completed' && (
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-3">
                 <span className="text-[10px] font-bold tracking-widest uppercase text-indigo-600 bg-indigo-50 border border-indigo-150 px-2.5 py-0.5 rounded-full">
-                  Test Complete
+                  Teste Concluído
                 </span>
                 <div className="grid grid-cols-2 gap-6 py-2">
                   <div>
-                    <span className="text-[11px] text-slate-400 block font-semibold uppercase">Total Time</span>
+                    <span className="text-[11px] text-slate-400 block font-semibold uppercase font-sans">Tempo Total</span>
                     <span className="text-3xl font-black text-slate-800">
                       {((endTime - startTime) / 1000).toFixed(2)}s
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] text-slate-400 block font-semibold uppercase">Accuracy</span>
+                    <span className="text-[11px] text-slate-400 block font-semibold uppercase font-sans">Precisão</span>
                     <span className="text-3xl font-black text-slate-800">
                       {Math.round((targets.length / (targets.length + misses)) * 100)}%
                     </span>
@@ -291,13 +282,13 @@ export const FittsGame: React.FC = () => {
                     className="flex items-center gap-1 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-xs font-bold rounded-lg text-white transition-all active:scale-95 cursor-pointer shadow"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    Retry Mode
+                    Refazer Modo
                   </button>
                   <button
                     onClick={resetGame}
                     className="flex items-center gap-1 px-3.5 py-2 bg-white border border-slate-250 hover:bg-slate-50 text-xs font-bold rounded-lg text-slate-700 transition-all active:scale-95 cursor-pointer shadow-sm"
                   >
-                    Back to Info
+                    Voltar
                   </button>
                 </div>
               </div>
@@ -309,41 +300,41 @@ export const FittsGame: React.FC = () => {
         <div className="lg:col-span-5 flex flex-col justify-between border border-slate-200 rounded-xl p-6 bg-slate-50/50">
           <div className="space-y-4">
             <span className="px-2 py-1 text-[10px] font-mono font-bold uppercase tracking-wide bg-indigo-50 border border-indigo-200 text-indigo-700 rounded-md">
-              Fitts's Report Matrix
+              Métricas comparativas
             </span>
 
             {/* Score comparison card */}
             <div className="space-y-3">
               <div className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between shadow-sm">
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-bold text-slate-700">Respected Mode</span>
-                  <span className="text-[10px] text-slate-400 block">46px toolbar buttons</span>
+                  <span className="text-[11px] font-bold text-slate-700 font-sans">Modo Respeitado</span>
+                  <span className="text-[10px] text-slate-400 block">Botões grandes (46px)</span>
                 </div>
                 <div className="text-right">
                   {scores.respected ? (
                     <>
                       <span className="text-sm font-bold text-emerald-600 block">{scores.respected.time.toFixed(2)}s</span>
-                      <span className="text-[9px] text-slate-450 block font-semibold">{scores.respected.accuracy}% Acc</span>
+                      <span className="text-[9px] text-slate-450 block font-semibold">{scores.respected.accuracy}% Prec</span>
                     </>
                   ) : (
-                    <span className="text-xs text-slate-400 italic">No score yet</span>
+                    <span className="text-xs text-slate-400 italic font-sans">Sem histórico</span>
                   )}
                 </div>
               </div>
 
               <div className="p-3 bg-white border border-slate-200 rounded-xl flex items-center justify-between shadow-sm">
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-bold text-slate-700 font-sans">Violated Mode</span>
-                  <span className="text-[10px] text-slate-400 block">8px random dots</span>
+                  <span className="text-[11px] font-bold text-slate-700 font-sans">Modo Violado</span>
+                  <span className="text-[10px] text-slate-400 block">Pontos minúsculos (8px)</span>
                 </div>
                 <div className="text-right">
                   {scores.violated ? (
                     <>
                       <span className="text-sm font-bold text-rose-600 block">{scores.violated.time.toFixed(2)}s</span>
-                      <span className="text-[9px] text-slate-450 block font-semibold">{scores.violated.accuracy}% Acc</span>
+                      <span className="text-[9px] text-slate-450 block font-semibold">{scores.violated.accuracy}% Prec</span>
                     </>
                   ) : (
-                    <span className="text-xs text-slate-400 italic">No score yet</span>
+                    <span className="text-xs text-slate-400 italic font-sans">Sem histórico</span>
                   )}
                 </div>
               </div>
@@ -353,19 +344,19 @@ export const FittsGame: React.FC = () => {
             {scores.respected && scores.violated && (
               <div className="p-3 bg-indigo-50/50 border border-indigo-150 rounded-xl text-xs text-indigo-950 font-mono space-y-1.5">
                 <div className="font-bold flex items-center gap-1">
-                  <span>💡 Analysis:</span>
+                  <span>💡 Análise de Dados:</span>
                 </div>
-                <div>• Time Saved: <strong className="text-emerald-700">{(scores.violated.time - scores.respected.time).toFixed(2)} seconds faster</strong> under Respected sizing.</div>
-                <div>• Errors Reduced: <strong className="text-emerald-700">{(scores.respected.accuracy - scores.violated.accuracy)}% accuracy increase</strong>.</div>
+                <div>• Tempo economizado: <strong className="text-emerald-700">{(scores.violated.time - scores.respected.time).toFixed(2)} segundos mais rápido</strong> no tamanho Respeitado.</div>
+                <div>• Redução de erros: <strong className="text-emerald-700">{(scores.respected.accuracy - scores.violated.accuracy)}% de ganho de precisão</strong>.</div>
               </div>
             )}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-550 leading-relaxed font-mono">
-            <strong className="text-slate-800 block mb-1">📐 Fitts's Formula:</strong>
+          <div className="mt-4 pt-4 border-t border-slate-200 text-xs text-slate-500 leading-relaxed font-mono">
+            <strong className="text-slate-800 block mb-1">📐 Fórmula de Fitts:</strong>
             <code className="bg-slate-200 px-1 py-0.5 rounded text-slate-800 text-[11px]">ID = log₂(2D / W)</code>
             <div className="mt-1.5">
-              Where <code className="text-slate-700">D</code> is Distance and <code className="text-slate-700">W</code> is Target Width. Shrinking the target width <code className="text-slate-700">W</code> from 46px to 8px increases the index of difficulty logarithmically, resulting in mouse target misclicks and visual fatigue.
+              Onde <code className="text-slate-700">D</code> é a Distância e <code className="text-slate-700">W</code> é a Largura (Width) do alvo. Diminuir o tamanho <code className="text-slate-700">W</code> de 46px para 8px eleva a dificuldade de forma logarítmica, causando fadiga física.
             </div>
           </div>
         </div>
