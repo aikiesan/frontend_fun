@@ -12,6 +12,8 @@ import { A11yShowcase } from './components/A11yShowcase';
 import { LayoutSandbox } from './components/LayoutSandbox';
 import { ResponsiveSimulator } from './components/ResponsiveSimulator';
 import { PerformanceShowcase } from './components/PerformanceShowcase';
+import { EventFlowShowcase } from './components/EventFlowShowcase';
+import { CodeDrawer } from './components/CodeDrawer';
 import { CodeViewer } from './components/CodeViewer';
 import {
   GraduationCap,
@@ -30,7 +32,8 @@ type TabId =
   | 'responsivo'
   | 'performance'
   | 'recursos'
-  | 'acessibilidade';
+  | 'acessibilidade'
+  | 'eventos';
 
 function App() {
   // Button customizer state
@@ -42,6 +45,21 @@ function App() {
 
   // Subpage Navigation State
   const [activeTab, setActiveTab] = useState<TabId>('fundamentos');
+
+  // Global Code Inspect Drawer state
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTitle, setDrawerTitle] = useState('');
+  const [drawerCode, setDrawerCode] = useState('');
+  const [drawerLanguage, setDrawerLanguage] = useState('');
+  const [drawerExplanation, setDrawerExplanation] = useState('');
+
+  const handleInspectCode = (data: { title: string; code: string; language: string; explanation: string }) => {
+    setDrawerTitle(data.title);
+    setDrawerCode(data.code);
+    setDrawerLanguage(data.language);
+    setDrawerExplanation(data.explanation);
+    setDrawerOpen(true);
+  };
 
   // Generate the current TSX code for the customized button
   const getButtonCodeSnippet = () => {
@@ -65,7 +83,8 @@ function App() {
     { id: 'responsivo', label: '6. Responsivo', desc: 'Simulador de Dispositivos e Breakpoints do Tailwind' },
     { id: 'performance', label: '7. Performance', desc: 'Benchmark de Rendimento React, Chaves e Imagens' },
     { id: 'recursos', label: '8. Inspirações', desc: 'Portais de Referência, Ferramentas Úteis e Livros de UI/UX' },
-    { id: 'acessibilidade', label: '9. Acessibilidade', desc: 'Conceitos de WCAG 2.1, Métricas de Contraste e POUR' }
+    { id: 'acessibilidade', label: '9. Acessibilidade', desc: 'Conceitos de WCAG 2.1, Métricas de Contraste e POUR' },
+    { id: 'eventos', label: '10. Eventos & Redes', desc: 'Debounce vs. Throttle e Base de Conceitos Frontend' }
   ] as const;
 
   return (
@@ -298,7 +317,7 @@ function App() {
           )}
 
           {activeTab === 'layout' && (
-            <LayoutSandbox />
+            <LayoutSandbox onInspectCode={handleInspectCode} />
           )}
 
           {activeTab === 'responsivo' && (
@@ -306,10 +325,24 @@ function App() {
           )}
 
           {activeTab === 'performance' && (
-            <PerformanceShowcase />
+            <PerformanceShowcase onInspectCode={handleInspectCode} />
+          )}
+
+          {activeTab === 'eventos' && (
+            <EventFlowShowcase onInspectCode={handleInspectCode} />
           )}
         </section>
       </main>
+
+      {/* Global Code Inspect Drawer */}
+      <CodeDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        title={drawerTitle}
+        code={drawerCode}
+        language={drawerLanguage}
+        explanation={drawerExplanation}
+      />
 
       {/* Footer */}
       <footer className="w-full bg-slate-900 border-t border-slate-800 text-slate-400 py-8">
@@ -322,7 +355,7 @@ function App() {
             <span>Desktop Viewports (Largura &ge; 1280px)</span>
           </div>
           <div>
-            <span>Versão 4.0.0</span>
+            <span>Versão 5.0.0</span>
           </div>
         </div>
       </footer>

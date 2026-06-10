@@ -4,7 +4,11 @@ import { CodeViewer } from './CodeViewer';
 
 type LayoutMode = 'flex' | 'grid';
 
-export const LayoutSandbox: React.FC = () => {
+interface LayoutSandboxProps {
+  onInspectCode?: (data: { title: string; code: string; language: string; explanation: string }) => void;
+}
+
+export const LayoutSandbox: React.FC<LayoutSandboxProps> = ({ onInspectCode }) => {
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('flex');
 
   // Flexbox states
@@ -46,30 +50,52 @@ export const LayoutSandbox: React.FC = () => {
           </p>
         </div>
 
-        {/* Layout Mode Selector */}
-        <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 self-start">
-          <button
-            onClick={() => setLayoutMode('flex')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
-              layoutMode === 'flex'
-                ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            <span>Flexbox</span>
-          </button>
-          <button
-            onClick={() => setLayoutMode('grid')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
-              layoutMode === 'grid'
-                ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
-                : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            <Grid className="h-3.5 w-3.5" />
-            <span>CSS Grid</span>
-          </button>
+        {/* Layout Mode Selector with global code drawer trigger */}
+        <div className="flex items-center gap-3 self-start">
+          {onInspectCode && (
+            <button
+              onClick={() => onInspectCode({
+                title: layoutMode === 'flex' ? 'Flexbox Layout' : 'CSS Grid Layout',
+                code: layoutMode === 'flex' ? getFlexCodeSnippet() : getGridCodeSnippet(),
+                language: 'html',
+                explanation: layoutMode === 'flex'
+                  ? 'O Flexbox gerencia o fluxo de elementos em uma única dimensão (linha ou coluna). Perfeito para alinhamentos simples, componentes de cabeçalho, barras de navegação ou centrar conteúdos.'
+                  : 'O CSS Grid estrutura elementos em uma grade bidimensional de linhas e colunas. Excelente para a estrutura macro de páginas, painéis de controle complexos (dashboards) e matrizes de conteúdo.'
+              })}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition-all cursor-pointer border border-slate-950 active:scale-95 shadow-sm"
+              title="Visualizar classes e conceitos CSS correspondentes"
+            >
+              <span className="flex items-center gap-1 text-emerald-400 font-mono text-[10px] font-extrabold">
+                &lt;/&gt;
+              </span>
+              <span>Ver Código & Conceito</span>
+            </button>
+          )}
+
+          <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200">
+            <button
+              onClick={() => setLayoutMode('flex')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                layoutMode === 'flex'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              <span>Flexbox</span>
+            </button>
+            <button
+              onClick={() => setLayoutMode('grid')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                layoutMode === 'grid'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <Grid className="h-3.5 w-3.5" />
+              <span>CSS Grid</span>
+            </button>
+          </div>
         </div>
       </div>
 

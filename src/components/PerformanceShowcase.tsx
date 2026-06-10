@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { RefreshCw, Timer, Zap, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { RefreshCw, Timer, Zap, AlertTriangle, ShieldCheck, Code } from 'lucide-react';
 import { Button } from './Button';
 
 interface ListItem {
@@ -8,7 +8,11 @@ interface ListItem {
   scans: number;
 }
 
-export const PerformanceShowcase: React.FC = () => {
+interface PerformanceShowcaseProps {
+  onInspectCode?: (data: { title: string; code: string; language: string; explanation: string }) => void;
+}
+
+export const PerformanceShowcase: React.FC<PerformanceShowcaseProps> = ({ onInspectCode }) => {
   const [activeTab, setActiveTab] = useState<'keys' | 'images'>('keys');
 
   // React Keys Benchmark States
@@ -86,24 +90,65 @@ export const PerformanceShowcase: React.FC = () => {
           </p>
         </div>
 
-        {/* Tab switchers */}
-        <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 self-start gap-1">
-          <button
-            onClick={() => setActiveTab('keys')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
-              activeTab === 'keys' ? 'bg-white text-indigo-750 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            Re-renders & React Keys
-          </button>
-          <button
-            onClick={() => setActiveTab('images')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
-              activeTab === 'images' ? 'bg-white text-indigo-750 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-800'
-            }`}
-          >
-            CLS & Imagens Progressivas
-          </button>
+        {/* Tab switchers and code drawer trigger */}
+        <div className="flex items-center gap-3 self-start">
+          {onInspectCode && (
+            <button
+              onClick={() => onInspectCode({
+                title: activeTab === 'keys' ? 'Chaves React & Re-renders' : 'Otimização CLS & Lazy Loading',
+                code: activeTab === 'keys' 
+                  ? `// 1. CHAVE INSTÁVEL (Math.random() ou Array Index mutável)
+// A cada mudança de estado da lista, todos os 150 elementos filhos são reconstruídos
+{items.map(item => (
+  <ListItem key={Math.random()} name={item.name} />
+))}
+
+// 2. CHAVE ESTÁVEL (ID persistente do banco ou do objeto)
+// Apenas o único elemento alterado é renderizado e reconciliado no DOM real
+{items.map(item => (
+  <ListItem key={item.id} name={item.name} />
+))}`
+                  : `<!-- Exemplo de Imagem Otimizada com Proporção Reservada -->
+<div className="relative aspect-video w-full overflow-hidden bg-slate-200">
+  <img 
+    src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80" 
+    alt="Paisagem"
+    loading="lazy" /* Adia o download até entrar na viewport */
+    className="w-full h-full object-cover transition-opacity duration-500"
+    onLoad={(e) => e.currentTarget.classList.add('opacity-100')}
+  />
+</div>`,
+                language: activeTab === 'keys' ? 'tsx' : 'html',
+                explanation: activeTab === 'keys'
+                  ? 'Chaves estáveis (stable keys) em locais de listagens ajudam o algoritmo de reconciliação (diffing) do React a identificar e reutilizar nós DOM inalterados. Chaves aleatórias forçam a destruição e recriação de todo o sub-DOM.'
+                  : 'Definir proporções físicas e carregar imagens de forma preguiçosa (lazy loading) economiza tráfego de rede e evita saltos cumulativos de layout (CLS), garantindo estabilidade e pontuações de SEO superiores.'
+              })}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg transition-all cursor-pointer border border-slate-950 active:scale-95 shadow-sm"
+              title="Ver código e análise técnica"
+            >
+              <Code className="h-3.5 w-3.5 text-emerald-400" />
+              <span>Ver Código & Conceito</span>
+            </button>
+          )}
+
+          <div className="flex bg-slate-100 p-1 rounded-lg border border-slate-200 gap-1">
+            <button
+              onClick={() => setActiveTab('keys')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                activeTab === 'keys' ? 'bg-white text-indigo-750 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              Re-renders & React Keys
+            </button>
+            <button
+              onClick={() => setActiveTab('images')}
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-all cursor-pointer ${
+                activeTab === 'images' ? 'bg-white text-indigo-750 shadow-sm border border-slate-200' : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              CLS & Imagens Progressivas
+            </button>
+          </div>
         </div>
       </div>
 
