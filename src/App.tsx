@@ -9,6 +9,9 @@ import { FormUXShowcase } from './components/FormUXShowcase';
 import { ModalShowcase } from './components/ModalShowcase';
 import { ResourcesShowcase } from './components/ResourcesShowcase';
 import { A11yShowcase } from './components/A11yShowcase';
+import { LayoutSandbox } from './components/LayoutSandbox';
+import { ResponsiveSimulator } from './components/ResponsiveSimulator';
+import { PerformanceShowcase } from './components/PerformanceShowcase';
 import { CodeViewer } from './components/CodeViewer';
 import {
   GraduationCap,
@@ -18,7 +21,16 @@ import {
   BookOpen
 } from 'lucide-react';
 
-type TabId = 'fundamentos' | 'dinamicas' | 'leis' | 'avancado' | 'recursos' | 'acessibilidade';
+type TabId =
+  | 'fundamentos'
+  | 'dinamicas'
+  | 'leis'
+  | 'avancado'
+  | 'layout'
+  | 'responsivo'
+  | 'performance'
+  | 'recursos'
+  | 'acessibilidade';
 
 function App() {
   // Button customizer state
@@ -49,8 +61,11 @@ function App() {
     { id: 'dinamicas', label: '2. Dinâmicas', desc: 'Os 5 Estados da UI e Física de Animações' },
     { id: 'leis', label: '3. Leis de UX', desc: 'Fitts\'s Law e Princípios de Gestalt' },
     { id: 'avancado', label: '4. Avançado', desc: 'Acessibilidade de Modais e Validações de Forms' },
-    { id: 'recursos', label: '5. Inspirações', desc: 'Portais de Referência, Ferramentas Úteis e Livros de UI/UX' },
-    { id: 'acessibilidade', label: '6. Acessibilidade', desc: 'Conceitos de WCAG 2.1, Métricas de Contraste e POUR' }
+    { id: 'layout', label: '5. Layouts', desc: 'Sandbox Interativo de Alinhamento Flexbox vs CSS Grid' },
+    { id: 'responsivo', label: '6. Responsivo', desc: 'Simulador de Dispositivos e Breakpoints do Tailwind' },
+    { id: 'performance', label: '7. Performance', desc: 'Benchmark de Rendimento React, Chaves e Imagens' },
+    { id: 'recursos', label: '8. Inspirações', desc: 'Portais de Referência, Ferramentas Úteis e Livros de UI/UX' },
+    { id: 'acessibilidade', label: '9. Acessibilidade', desc: 'Conceitos de WCAG 2.1, Métricas de Contraste e POUR' }
   ] as const;
 
   return (
@@ -281,6 +296,18 @@ function App() {
           {activeTab === 'acessibilidade' && (
             <A11yShowcase />
           )}
+
+          {activeTab === 'layout' && (
+            <LayoutSandbox />
+          )}
+
+          {activeTab === 'responsivo' && (
+            <ResponsiveSimulator />
+          )}
+
+          {activeTab === 'performance' && (
+            <PerformanceShowcase />
+          )}
         </section>
       </main>
 
@@ -295,7 +322,7 @@ function App() {
             <span>Desktop Viewports (Largura &ge; 1280px)</span>
           </div>
           <div>
-            <span>Versão 3.0.0</span>
+            <span>Versão 4.0.0</span>
           </div>
         </div>
       </footer>
