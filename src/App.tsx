@@ -7,6 +7,8 @@ import { FittsGame } from './components/FittsGame';
 import { GestaltVisualizer } from './components/GestaltVisualizer';
 import { FormUXShowcase } from './components/FormUXShowcase';
 import { ModalShowcase } from './components/ModalShowcase';
+import { ResourcesShowcase } from './components/ResourcesShowcase';
+import { A11yShowcase } from './components/A11yShowcase';
 import { CodeViewer } from './components/CodeViewer';
 import {
   GraduationCap,
@@ -16,7 +18,7 @@ import {
   BookOpen
 } from 'lucide-react';
 
-type TabId = 'fundamentos' | 'dinamicas' | 'leis' | 'avancado';
+type TabId = 'fundamentos' | 'dinamicas' | 'leis' | 'avancado' | 'recursos' | 'acessibilidade';
 
 function App() {
   // Button customizer state
@@ -46,7 +48,9 @@ function App() {
     { id: 'fundamentos', label: '1. Fundamentos', desc: 'Espaçamento, Ritmo Visual e Rigidez Tipográfica' },
     { id: 'dinamicas', label: '2. Dinâmicas', desc: 'Os 5 Estados da UI e Física de Animações' },
     { id: 'leis', label: '3. Leis de UX', desc: 'Fitts\'s Law e Princípios de Gestalt' },
-    { id: 'avancado', label: '4. Avançado', desc: 'Acessibilidade de Modais e Validações de Forms' }
+    { id: 'avancado', label: '4. Avançado', desc: 'Acessibilidade de Modais e Validações de Forms' },
+    { id: 'recursos', label: '5. Inspirações', desc: 'Portais de Referência, Ferramentas Úteis e Livros de UI/UX' },
+    { id: 'acessibilidade', label: '6. Acessibilidade', desc: 'Conceitos de WCAG 2.1, Métricas de Contraste e POUR' }
   ] as const;
 
   return (
@@ -269,6 +273,14 @@ function App() {
               <ModalShowcase />
             </div>
           )}
+
+          {activeTab === 'recursos' && (
+            <ResourcesShowcase />
+          )}
+
+          {activeTab === 'acessibilidade' && (
+            <A11yShowcase />
+          )}
         </section>
       </main>
 
@@ -283,7 +295,7 @@ function App() {
             <span>Desktop Viewports (Largura &ge; 1280px)</span>
           </div>
           <div>
-            <span>Versão 2.0.0</span>
+            <span>Versão 3.0.0</span>
           </div>
         </div>
       </footer>
